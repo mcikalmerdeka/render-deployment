@@ -194,47 +194,34 @@ The application will be available at http://localhost:8000
 - **Non-root user** for security
 - **Health checks** included
 - **Multi-stage optimized** for faster builds
-- **Automatic port detection** (uses Render's PORT env var)
+- **Automatic port detection** (uses the container platform's PORT env var)
 
-### Render.com (Recommended for Production)
+### Railway.app (Recommended for Production)
 
-Render supports both Docker and native Python deployments. Docker is recommended for better control.
+Railway provides simple, fast deployments with automatic HTTPS and scaling. Docker is recommended for full control.
 
-#### Option A: Deploy with Docker (Recommended)
+#### Deploy with Docker
 
-1. Push your code to GitHub
-2. Go to [Render Dashboard](https://dashboard.render.com)
-3. Click "New" → "Web Service"
-4. Connect your GitHub repository
-5. Configure settings:
-   - **Name**: `iris-classifier` (or your preferred name)
-   - **Runtime**: `Docker`
-   - **Plan**: `Free` (or paid for production)
-   - Everything else: leave defaults
+1. Push your code to GitHub (including `.joblib` model files)
+2. Go to [Railway Dashboard](https://railway.app/dashboard)
+3. Click "New" → "Deploy from GitHub repo"
+4. Select your repository
+5. Railway automatically detects the Dockerfile and deploys
 
-Render will automatically:
+That's it! Railway will:
 - Build from your Dockerfile
 - Deploy the container
-- Provide a public URL
+- Generate a public URL automatically
 
-#### Option B: Deploy with Native Python
-
-1. Push code to GitHub
-2. Create new Web Service on Render
-3. Use the following settings:
-   - **Runtime**: `Python 3`
-   - **Build Command**: `pip install -e .`
-   - **Start Command**: `python app.py`
-   - **Plan**: `Free`
-
-The app will be available at your Render URL (e.g., `https://iris-classifier.onrender.com`)
+The app will be available at your Railway URL (e.g., `https://iris-classifier.up.railway.app`)
 
 ### Important Deployment Notes
 
-- **Free tier**: Render free instances spin down after 15 minutes of inactivity. First request may take 30-60 seconds to wake up.
-- **Gradio on Render**: The Gradio UI runs on port 7860 internally, but is proxied through your main app on port 8000.
+- **Free tier**: Railway provides 500 execution hours per month on the free tier
+- **Gradio on Railway**: The Gradio UI runs on port 7860 internally, but is proxied through your main app on port 8000
 - **API + UI**: Both the REST API and Gradio UI are accessible from the same URL
 - **Model persistence**: The model is saved to disk after first training, making subsequent startups faster
+- **Environment variables**: Railway automatically sets the `PORT` environment variable
 
 ## 📄 License
 

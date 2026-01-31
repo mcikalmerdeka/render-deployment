@@ -60,6 +60,3 @@ README.md
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Render
-render.yaml
